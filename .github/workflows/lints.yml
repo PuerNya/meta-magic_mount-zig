@@ -1,0 +1,63 @@
+# Copyright (C) 2026 meta-magic_mount-zig developers
+# SPDX-License-Identifier: GPL-v3
+
+name: lints-check
+on:
+  push:
+    branches: ["master"]
+    paths:
+      - "build.zig"
+      - "build.zig.zon"
+      - "src/**"
+      - "tests/**"
+      - "webui/**"
+      - "module/**"
+  pull_request:
+    branches: ["master"]
+    paths:
+      - "webui/**"
+      - "build.zig"
+      - "build.zig.zon"
+      - "src/**"
+      - "tests/**"
+      - "module/**"
+permissions:
+  contents: read
+jobs:
+  zig-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.0-dev.947+36069a2a7
+      - name: Compile Android targets
+        run: |
+          zig build check-android -Dbuild-mode=release
+          zig build check-android -Dbuild-mode=debug
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.0-dev.947+36069a2a7
+      - name: Check style
+        run: zig build fmt
+  webui-check:
+    uses: rayxiom/workflows/.github/workflows/conventional-ci.yml@v1
+    with:
+      skip-test: true
+      working-directory: webui
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run ShellCheck
+        uses: ludeeus/action-shellcheck@2.0.0
+        env:
+          SHELLCHECK_OPTS: -e SC2034 -e SC2086 -e SC2115
+        with:
+          format: json

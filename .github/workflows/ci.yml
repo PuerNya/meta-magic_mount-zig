@@ -1,0 +1,89 @@
+# Copyright (C) 2026 meta-magic_mount-zig developers
+# SPDX-License-Identifier: GPL-v3
+
+name: ci-build
+on:
+  workflow_dispatch:
+  push:
+    branches: ["master"]
+    paths:
+      - "build.zig"
+      - "build.zig.zon"
+      - "src/**"
+      - "tests/**"
+      - "module/**"
+      - "webui/**"
+      - "tests/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    branches: ["master"]
+    paths:
+      - "build.zig"
+      - "build.zig.zon"
+      - "src/**"
+      - "tests/**"
+      - "module/**"
+      - "webui/**"
+      - "tests/**"
+      - ".github/workflows/ci.yml"
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }} (${{ matrix.mode }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [arm64, armv7, x86_64]
+        mode: [release, debug]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.0-dev.947+36069a2a7
+      - name: Setup Nub
+        uses: nubjs/setup-nub@v0
+        with:
+          nub-version: 0.6.0
+          working-directory: webui
+          cache-dependency-path: webui/nub.lock
+      - name: Setup Webui deps
+        working-directory: webui
+        run: nub ci
+      - name: Build
+        run: zig build package -Dpackage-target=${{ matrix.target }} -Dbuild-mode=${{ matrix.mode }}
+      - name: Upload build output
+        uses: actions/upload-artifact@v7
+        with:
+          name: magic_mount_zig-${{ matrix.target }}-${{ matrix.mode }}
+          archive: false
+          path: .output/*.zip
+          if-no-files-found: error
+
+  publish:
+    name: Collect artifacts
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Download build outputs
+        uses: actions/download-artifact@v8
+        with:
+          pattern: magic_mount_zig-*
+          path: .output
+          merge-multiple: true
+          skip-decompress: true
+      - name: Upload release version
+        uses: actions/upload-artifact@v7
+        with:
+          name: meta-mm-${{ github.run_number }}
+          path: .output/*.zip
+          if-no-files-found: error

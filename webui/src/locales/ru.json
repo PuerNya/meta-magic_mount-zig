@@ -1,0 +1,116 @@
+{
+  "lang": { "display": "Русский" },
+  "common": {
+    "appName": "Magic Mount",
+    "saving": "Сохранение...",
+    "theme": "Переключить тему",
+    "language": "Язык",
+    "themeAuto": "Авто (Система)",
+    "themeLight": "Светлый Режим",
+    "themeDark": "Темный Режим",
+    "cancel": "Отмена",
+    "reboot": "Перезапуск",
+    "rebootTitle": "Перезапустить систему?",
+    "rebootConfirm": "Вы уверены что хотите перезапустить телефон?",
+    "rebootFailed": "Ошибка перезапуска"
+  },
+  "tabs": {
+    "status": "Статус",
+    "config": "Настройки",
+    "modules": "Модули",
+    "info": "Инфо"
+  },
+  "status": {
+    "storageTitle": "Стратегия бэкенда",
+    "sysInfoTitle": "Информация о системе",
+    "deviceTitle": "Устройство",
+    "moduleTitle": "Модули",
+    "moduleActive": "Активные модули",
+    "mountSource": "Источник монтирования",
+
+    "modelLabel": "Модель",
+    "androidLabel": "Android",
+    "kernelLabel": "Ядро",
+    "kernel": "Ядро",
+    "selinuxLabel": "SELinux",
+    "selinux": "SELinux",
+    "loadError": "Не удалось загрузить состояние системы",
+    "refresh": "Обновить"
+  },
+  "config": {
+    "title": "Настройки",
+    "umountLabel": "Вкл. umount",
+    "umountOff": "По умолчанию",
+    "umountOn": "Включено",
+    "mountSource": "Источник монтирования",
+    "mountSourceDesc": "Глобальное пространство имен монтирования (например KSU)",
+    "partitions": "Доп. разделы",
+    "partitionsDesc": "Добавить разделы для монтирования",
+    "ignoreList": "Список исключений",
+    "ignoreListDesc": "Каталоги, исключаемые из монтирования",
+    "customMounts": "Пользовательские bind-монтирования",
+    "customMountsDesc": "Добавьте пользовательскую точку монтирования по исходному и целевому пути",
+    "customMountSource": "Исходный путь",
+    "customMountTarget": "Целевой путь",
+    "addCustomMount": "Добавить bind-монтирование",
+    "editCustomMount": "Изменить bind-монтирование",
+    "removeCustomMount": "Удалить bind-монтирование",
+    "customMountDialogAdd": "Добавить bind-монтирование",
+    "customMountDialogEdit": "Изменить bind-монтирование",
+    "customMountDialogSave": "Сохранить",
+    "autoPlaceholder": "Автоматический выбор если пусто",
+    "reload": "Перезагрузить",
+    "save": "Сохранить",
+    "reset": "Сброс",
+    "apply": "Применить",
+    "loadSuccess": "Настройки успешно загружены",
+    "loadError": "Не удалось загрузить настройки",
+    "loadDefault": "Загружены настройки по умолчанию",
+    "saveSuccess": "Настройки сохранены",
+    "saveFailed": "Не удалось сохранить настройки"
+  },
+  "modules": {
+    "title": "Активные модули",
+    "desc": "Модули в этом списке обнаружены и управляются Magic Mount.",
+    "scanning": "Сканирование...",
+    "reload": "Обновить",
+    "save": "Сохранить изменения",
+    "empty": "Активные модули не обнаружены",
+    "scanError": "Не удалось просканировать модули",
+    "saveSuccess": "Сохранено",
+    "saveFailed": "Не удалось сохранить",
+    "searchPlaceholder": "Поиск модулей...",
+    "filterLabel": "Фильтр:",
+    "filterAll": "Все",
+    "modes": {
+      "overlay": "OverlayFS",
+      "magic": "Magic Mount",
+      "umount": "Umount",
+      "short": {
+        "overlay": "Overlay",
+        "magic": "Magic",
+        "ignore": "Игнор"
+      }
+    },
+    "emptyState": "Модули не найдены.",
+    "umountHiddenHint": "Размонтированные модули скрыты.",
+    "toggleError": "Не удалось переключить",
+    "authorLabel": "Автор",
+    "descriptionLabel": "Описание",
+    "unknownLabel": "Неизвестно",
+    "noDescriptionLabel": "Нет описания"
+  },
+  "info": {
+    "title": "О нас",
+    "projectLink": "Репозиторий",
+    "donate": "Поддержка",
+    "contributors": "Контрибьюторы",
+    "loading": "Загрузка контрибьюторов...",
+    "loadFail": "Не удалось загрузить (лимит API)",
+    "noBio": "Биография отсутствует"
+  },
+  "content": {
+    "welcome": "Welcome to",
+    "mmzig": "meta-magic_mount-zig"
+  }
+}

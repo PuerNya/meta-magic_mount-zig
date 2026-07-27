@@ -1,0 +1,55 @@
+{
+  "name": "meta-magic_mount-zig",
+  "version": "0.1.0-alpha",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build --emptyOutDir",
+    "format": "oxfmt .",
+    "lint": "oxlint . && oxfmt --check .",
+    "lint:fix": "oxlint --fix . && oxfmt .",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc -b"
+  },
+  "dependencies": {
+    "vue": "^3.5.39"
+  },
+  "devDependencies": {
+    "@material/material-color-utilities": "^0.4.0",
+    "@material/web": "^2.4.1",
+    "@types/node": "^26.1.1",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "@vue/tsconfig": "^0.9.1",
+    "@vueuse/core": "^14.3.0",
+    "axios": "^1.18.1",
+    "kernelsu": "^3.0.2",
+    "miuix-vue": "^0.1.1",
+    "motion-v": "^2.3.0",
+    "oxfmt": "^0.60.0",
+    "oxlint": "^1.75.0",
+    "sass-embedded": "^1.100.0",
+    "typescript": "~6.0.3",
+    "vconsole": "^3.15.1",
+    "vite": "^8.1.4",
+    "vue-i18n": "^11.4.6",
+    "vue-tsc": "^3.3.7"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "nub",
+      "version": "^0.6.0",
+      "onFail": "warn"
+    }
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "nub@0.6.0",
+  "allowBuilds": {
+    "@parcel/watcher": true,
+    "core-js": false,
+    "esbuild": true
+  }
+}

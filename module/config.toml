@@ -1,0 +1,6 @@
+# Copyright (C) 2026 meta-magic_mount-zig developers
+# SPDX-License-Identifier: GPL-v3
+
+mountsource = "KSU"
+umount = false
+partitions = []

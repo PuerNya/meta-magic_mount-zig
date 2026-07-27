@@ -1,0 +1,15 @@
+# Copyright (C) 2026 meta-magic_mount-zig developers
+# SPDX-License-Identifier: GPL-v3
+
+inlineHeader = """
+Copyright (C) {{props["year"]}} meta-magic_mount-zig developers
+SPDX-License-Identifier: GPL-v3
+"""
+excludes = [
+  ".hintrc",
+  "libs/",
+  "module/libs/"
+]
+
+[properties]
+year = 2026

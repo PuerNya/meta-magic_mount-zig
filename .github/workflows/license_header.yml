@@ -1,0 +1,21 @@
+# Copyright (C) 2026 meta-magic_mount-zig developers
+# SPDX-License-Identifier: GPL-v3
+
+name: Manage License Headers
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
+
+jobs:
+  license-check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run HawkEye License Check
+        uses: korandoru/hawkeye@v6
